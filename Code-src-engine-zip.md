@@ -1,42 +1,21 @@
 # `src/engine/zip`
 
-Notes moved out of the source files in `src/engine/zip`. Line links point at commit [`e3dbf89`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5), the last version with the notes still in the code.
+Writing ZIP files. (Reading them is done by `p4k::Archive`, which reads plain ZIP and ZIP64 as well as P4K.)
 
-## [`ZipWriter.cpp`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.cpp)
+Source: [`src/engine/zip`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/zip)
 
-**[Line 139](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.cpp#L139)** · `put16(dir, 0); // extra`
+## `ZipWriter.h` / `ZipWriter.cpp`
 
-> extra
+A small ZIP writer for the two archives the app creates:
 
-**[Line 140](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.cpp#L140)** · `put16(dir, 0); // comment`
+- **Loc-pack exports** (`core/apply/LocPack`): the applied `global.ini`, zipped for sharing.
+- **Settings backups** (`core/profile/SettingsProfile`): settings, per-channel `user.ini` files and a manifest.
 
-> comment
+How to use it: `ZipWriter::create(path)`, then `add(name, data, level, modified)` once per file, then `finish()`.
 
-**[Line 141](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.cpp#L141)** · `put16(dir, 0); // disk`
+- Entries are deflated with zlib at `level` 1 to 9 (raw deflate, no zlib header), or stored uncompressed with level 0.
+- Names are UTF-8, flagged as such in the entry header (bit 11), so non-ASCII file names survive.
+- `modified` becomes the entry's DOS date and time, in local time as ZIP tools expect.
+- `finish()` writes the central directory and only then moves the file into place: it writes through an atomic `io::OutputFile`, so a failed or abandoned export never leaves a broken `.zip` at `path`.
 
-> disk
-
-**[Line 142](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.cpp#L142)** · `put16(dir, 0); // internal attributes`
-
-> internal attributes
-
-**[Line 143](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.cpp#L143)** · `put32(dir, 0); // external attributes`
-
-> external attributes
-
-## [`ZipWriter.h`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.h)
-
-**[Line 16](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.h#L16-L18)** · `class ZipWriter`
-
-> Writes a plain (non-ZIP64) ZIP file, deflate or stored, with UTF-8 names.
-> Used for loc-pack exports and settings backups; ZIPs are read back with
-> p4k::Archive. The file only appears at `path` once finish() succeeds.
-
-**[Line 24](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.h#L24-L25)** · `Result<void> add(std::string_view name, std::span<const std::uint8_t> data, int level = 9,`
-
-> `level` is a zlib level 1-9; 0 stores the data uncompressed.
-> `modified` is written as the entry's DOS timestamp (local time).
-
-**[Line 35](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/zip/ZipWriter.h#L35)** · `Result<void> finish();`
-
-> Writes the central directory and moves the file into place.
+It writes plain ZIP only, not ZIP64: entries and the archive must stay under 4 GB, which these small files always do.

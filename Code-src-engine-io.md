@@ -1,71 +1,33 @@
 # `src/engine/io`
 
-Notes moved out of the source files in `src/engine/io`. Line links point at commit [`e3dbf89`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5), the last version with the notes still in the code.
+File access for the engine. Two problems drive this folder: Windows path-length limits, and making sure the app never leaves a half-written file behind. Each file has a Windows implementation (Win32 API) and a POSIX one, selected with `#ifdef _WIN32`.
 
-## [`FileSystem.cpp`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.cpp)
+Source: [`src/engine/io`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/io)
 
-**[Line 83](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.cpp#L83-L84)** · `Result<void> walk(const std::wstring &dir, const std::string &relative,`
+## `FileSystem.h` / `FileSystem.cpp`
 
-> Depth-first walk over `dir` (a \\?\ path). `relative` is the UTF-8 prefix
-> for entries found in it.
+Long-path-safe file operations and safe writes.
 
-**[Line 164](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.cpp#L164)** · `std::size_t pos = 4;`
+**Long paths (Windows)**
 
-> Skip the `\\?\C:\` or `\\?\UNC\server\share\` root, then create each level.
+DataForge record paths run to about 170 characters before the cache folder is even added, which pushes full paths past Windows' 260-character `MAX_PATH`. Rather than requiring the machine-wide `LongPathsEnabled` policy, every Win32 call goes through `longPath(path)`, which returns the absolute, normalized, `\\?\`-prefixed form that Win32 accepts at any length. `std::filesystem`'s iterators still stop at `MAX_PATH`, so this file has its own:
 
-**[Line 167](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.cpp#L167)** · `pos = full.find(L'\\', 8); // end of server`
+- `forEachFile(root, visit)`: calls `visit` with the `/`-separated, UTF-8 path of every regular file under `root`, relative to it.
+- `removeAll(path)`: deletes a tree; a missing path is fine.
+- `createDirectories(dir)`: like `std::filesystem::create_directories`.
+- `exists(path)`.
+- `systemErrorMessage(code)`: Windows error codes as text, for `Error` messages.
 
-> end of server
+**Safe writes: `OutputFile`**
 
-**[Line 169](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.cpp#L169)** · `pos = full.find(L'\\', pos + 1); // end of share`
+`OutputFile::create(target, atomic = true)` opens a file for writing. With `atomic`, the bytes go to `<target>.part`, and only `commit()` moves it over the target (`MoveFileEx` with replace, or `rename` on POSIX). An `OutputFile` destroyed without `commit()` deletes its partial file.
 
-> end of share
+This matters because unp4k skips files that already exist: a file truncated by a crash or a cancel would otherwise become permanent in the cache. `writeFile(target, bytes)` wraps the create-write-commit sequence for whole-buffer writes.
 
-**[Line 171](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.cpp#L171)** · `pos = full.find(L'\\', pos); // after drive`
+**Used by:** the DataForge exporter, the extractor, the ZIP writer, the patcher and the enhancement record store in `core`.
 
-> after drive
+## `RandomAccessFile.h` / `RandomAccessFile.cpp`
 
-## [`FileSystem.h`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.h)
+A read-only file with positional reads: `readAt(offset, buffer)` names its own offset every time and fails if the file ends first. There is no shared file position, so one instance can be read by any number of threads at once. `p4k/Archive` keeps one open for the whole archive and decompresses entries in parallel through it.
 
-**[Line 15](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.h#L15-L17)** · `std::wstring longPath(const std::filesystem::path &path);`
-
-> Absolute, normalized, `\\?\`-prefixed form of `path`, so Win32 calls accept
-> it past MAX_PATH without the machine-wide LongPathsEnabled policy. DataForge
-> record paths run to 170 characters before the cache root is added.
-
-**[Line 25](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.h#L25-L27)** · `Result<void> forEachFile(const std::filesystem::path &root,`
-
-> Calls `visit` with the '/'-separated path (UTF-8) of every regular file
-> under `root`, relative to it. Long-path safe on Windows, where
-> std::filesystem's iterators stop at MAX_PATH.
-
-**[Line 31](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.h#L31)** · `Result<void> removeAll(const std::filesystem::path &path);`
-
-> Removes `path` and everything under it; long-path safe. Missing is fine.
-
-**[Line 34](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.h#L34)** · `Result<void> createDirectories(const std::filesystem::path &dir);`
-
-> Like std::filesystem::create_directories, but long-path safe on Windows.
-
-**[Line 37](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/FileSystem.h#L37-L40)** · `class OutputFile`
-
-> A file being written. With `atomic` the bytes go to "&lt;target&gt;.part" and only
-> replace the target on commit(), so an interrupted write never leaves a
-> truncated file behind (unp4k's skip-if-exists rule then made such files
-> permanent). An uncommitted file is deleted on destruction.
-
-## [`RandomAccessFile.h`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/RandomAccessFile.h)
-
-**[Line 11](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/RandomAccessFile.h#L11-L17)** · `class RandomAccessFile`
-
-> Read-only file with positional reads. Every read names its own offset, so
-> one instance can be shared by any number of threads.
->
-> On Windows the file is opened with FILE_SHARE_READ only, matching unp4k: a
-> process that has Data.p4k open for writing (the RSI Launcher while it
-> patches) makes open() fail with Errc::Locked rather than letting us read a
-> half-written archive.
-
-**[Line 34](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/io/RandomAccessFile.h#L34)** · `Result<void> readAt(std::uint64_t offset, std::span<std::uint8_t> buffer) const;`
-
-> Fills `buffer` from `offset`. Fails if the file ends first.
+On Windows the file is opened with `FILE_SHARE_READ` only, matching unp4k. If another process has `Data.p4k` open for writing (the RSI Launcher while it patches), `open()` fails with `Errc::Locked` instead of reading a half-written archive; the app turns that into "close the launcher and try again".

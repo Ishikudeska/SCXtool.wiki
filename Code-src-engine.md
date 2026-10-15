@@ -1,65 +1,37 @@
 # `src/engine`
 
-Notes moved out of the source files in `src/engine`. Line links point at commit [`e3dbf89`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5), the last version with the notes still in the code.
+The engine is the bottom layer: it reads Star Citizen's file formats (P4K archives, DataForge, CryXML) and writes the few formats the app produces (XML caches, `game_data.json`, ZIPs). It depends only on the C++ standard library, zstd, zlib and pugixml. **No Qt**, so it can be unit-tested and reused without an event loop. The `core` layer talks to it through `core/EnginePaths.h`.
 
-## [`CMakeLists.txt`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/CMakeLists.txt)
+The files directly in `src/engine` are the small shared pieces every engine module uses. The subfolders each cover one format: [`p4k`](Code-src-engine-p4k), [`forge`](Code-src-engine-forge), [`cryxml`](Code-src-engine-cryxml), [`gamedata`](Code-src-engine-gamedata), [`xml`](Code-src-engine-xml), [`crypto`](Code-src-engine-crypto), [`io`](Code-src-engine-io), [`zip`](Code-src-engine-zip).
 
-**[Line 1](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/CMakeLists.txt#L1-L2)** · `add_library(scengine STATIC`
+Source: [`src/engine`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine)
 
-> Format library: P4K archives, DataForge, CryXML, game-data export.
-> Deliberately Qt-free so it can be tested and reused without an event loop.
+## `Error.h`
 
-## [`Error.h`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Error.h)
+How the engine reports failure. Nothing in the engine throws; a function that can fail returns `engine::Result<T>`, an alias for `std::expected<T, engine::Error>`.
 
-**[Line 10](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Error.h#L10)** · `Io,          // a read or write failed`
+- `Errc` says what kind of failure it was: `Io`, `NotFound`, `Locked` (another process has the file open for writing, typically the RSI Launcher while it patches `Data.p4k`), `Format` (not the expected format), `Unsupported` (valid data using a feature the engine doesn't implement), `Corrupt` (failed to decode or verify), `Cancelled`.
+- `Error` pairs that code with a human-readable message, which the app shows or logs as-is.
+- `fail(code, message)` builds the `std::unexpected` to return.
 
-> a read or write failed
+Callers in `core` switch on `Errc` when they need to react differently, for example telling the user to close the launcher on `Locked`.
 
-**[Line 11](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Error.h#L11)** · `NotFound,    // file or archive entry missing`
+## `Try.h`
 
-> file or archive entry missing
+`SC_TRY(expr)`: evaluates a `Result`-returning expression and, if it failed, returns its error from the enclosing function (which must also return a `Result`). It's the engine's equivalent of `?` in Rust and keeps the many read-then-check sequences in the format code short.
 
-**[Line 12](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Error.h#L12)** · `Locked,      // file held open by another process (e.g. the RSI Launcher patching Data.p4k)`
+## `Parallel.h`
 
-> file held open by another process (e.g. the RSI Launcher patching Data.p4k)
+`parallelFor(count, threads, makeWorker, progress, cancel)`: the one work-splitting loop the engine uses, for exporting thousands of DataForge records or extracting archive entries.
 
-**[Line 13](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Error.h#L13)** · `Format,      // not the format we expected`
+- Items `0 .. count-1` are handed out one at a time from an atomic counter, so fast and slow items balance across threads automatically.
+- `makeWorker` is called once **per thread** and returns the function that processes an item. That lets each thread own scratch state (a decompression buffer, an XML document) without locking.
+- `threads = 0` means one per hardware thread, never more threads than items.
+- `progress(done, total)` runs on the **calling** thread about ten times a second and once at the end, so a caller can update a progress bar without synchronization.
+- Setting `*cancel` stops new items from being handed out; items already running finish.
 
-> not the format we expected
+Used by `forge/Exporter`, `p4k/Extractor`, the engine parity test and `scxtool`.
 
-**[Line 14](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Error.h#L14)** · `Unsupported, // valid data using a feature we don't implement`
+## `Version.h` / `Version.cpp`
 
-> valid data using a feature we don't implement
-
-**[Line 15](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Error.h#L15)** · `Corrupt,     // data failed to decode or verify`
-
-> data failed to decode or verify
-
-## [`Parallel.h`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Parallel.h)
-
-**[Line 17](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Parallel.h#L17-L21)** · `template <class MakeWorker>`
-
-> Runs work items [0, count) on `threads` threads (0 = hardware
-> concurrency). `makeWorker` is called once per thread and returns a
-> callable taking an item index, so each thread can own scratch state.
-> `progress` is called on the calling thread about ten times a second and
-> once at the end. Stops handing out items once `cancel` is set.
-
-## [`Try.h`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Try.h)
-
-**[Line 6](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Try.h#L6-L7)** · `#define SC_TRY(expr)                                                                                         \`
-
-> Propagates the error of a Result-returning expression from the enclosing
-> function, which must itself return a Result.
-
-## [`Version.cpp`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Version.cpp)
-
-**[Line 11](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Version.cpp#L11)** · `const int pugi = PUGIXML_VERSION; // e.g. 1150 for 1.15`
-
-> e.g. 1150 for 1.15
-
-## [`Version.h`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Version.h)
-
-**[Line 7](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/blob/e3dbf891fcbb470fe39a52a1e023bfbca2631ad5/src/engine/Version.h#L7)** · `struct LibraryVersions`
-
-> Versions of the third-party libraries linked into the engine.
+`libraryVersions()` reports the versions of zstd, zlib and pugixml actually linked in, read from each library's own version macros. The app shows them in its build description (About page and log header); `tst_version` checks they match `cmake/Dependencies.cmake`.
