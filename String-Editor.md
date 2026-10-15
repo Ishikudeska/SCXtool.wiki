@@ -7,4 +7,4 @@ The Advanced mode table lists every localization string in the game:
 - **Preview pane** that renders the game's formatting tokens (line breaks, underlined headings, highlighted values, mission placeholders) so you can check a long description before applying it.
 - **Edits are saved automatically** to `user.ini`, kept separately for each channel (LIVE, PTU, EPTU, HOTFIX, TECH-PREVIEW). They survive game patches and are reapplied on top of fresh stock strings.
 - **Import INI** merges another INI file into your edits, with a per-key choice to keep yours, use the imported value, append, prepend or write a custom value.
-- **Export loc-pack** bundles the applied `global.ini` into a zip that anyone can drop into their game folder without installing Smart Citizen++.
+- **Export loc-pack** bundles the applied `global.ini` into a zip that anyone can drop into their game folder without installing SCXtool.

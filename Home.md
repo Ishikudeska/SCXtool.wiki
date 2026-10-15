@@ -1,6 +1,6 @@
-# Smart Citizen++
+# SCXtool
 
-Smart Citizen++ is a localization toolkit for Star Citizen. It changes the text the game shows you, so ship, item and mission information you would normally look up on a wiki shows up in the game itself.
+SCXtool is a localization toolkit for Star Citizen. It changes the text the game shows you, so ship, item and mission information you would normally look up on a wiki shows up in the game itself.
 
 Downloads, build instructions and installation are in the [README](https://github.com/Ishikudeska/Smart-Citizen-plus-plus#readme).
 
@@ -18,4 +18,5 @@ Downloads, build instructions and installation are in the [README](https://githu
 
 ## For developers
 
+- [Developer Guide](Developer-Guide): building, architecture, testing, recipes, tools, style and releases.
 - [Code notes](Code-Notes): the explanations that used to be comments in the source code, one page per folder.

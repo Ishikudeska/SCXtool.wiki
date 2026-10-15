@@ -1,6 +1,6 @@
 # Safety and undo
 
-- Smart Citizen++ only writes the game's `global.ini` for the selected channel and language, and the `g_language` line in `user.cfg`. Nothing else in the install is touched.
+- SCXtool only writes the game's `global.ini` for the selected channel and language, and the `g_language` line in `user.cfg`. Nothing else in the install is touched.
 - A timestamped backup is taken before every apply, and the last 5 are kept. **Restore Backup** rolls back to any of them.
 - **Clear Localization** deletes the custom `global.ini` and returns the game to its stock text in one click. Your edits stay saved in the app.
 - `user.ini` is also backed up before every change, and **Restore user.ini** rolls your edits back to an earlier snapshot.

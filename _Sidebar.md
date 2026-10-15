@@ -12,6 +12,17 @@
 - [Safety and undo](Safety-and-Undo)
 - [Other features](Other-Features)
 
+**[Developer Guide](Developer-Guide)**
+
+- [Building and running](Dev-Building)
+- [Architecture](Dev-Architecture)
+- [Source map](Dev-Source-Map)
+- [Testing](Dev-Testing)
+- [How-to recipes](Dev-How-To)
+- [Developer tools](Dev-Tools)
+- [Code style and CI](Dev-Style-and-CI)
+- [Packaging and releases](Dev-Packaging)
+
 **[Code notes](Code-Notes)**
 
 - [`(root)`](Code-root)
