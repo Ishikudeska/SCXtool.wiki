@@ -19,4 +19,4 @@ Downloads, build instructions and installation are in the [README](https://githu
 ## For developers
 
 - [Developer Guide](Developer-Guide): building, architecture, testing, recipes, tools, style and releases.
-- [Code notes](Code-Notes): the explanations that used to be comments in the source code, one page per folder.
+- [Code reference](Code-Notes): what every source file does, one page per folder.

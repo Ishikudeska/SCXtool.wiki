@@ -17,7 +17,7 @@ SCXtool is a native C++23 and Qt 6 application. It reads Star Citizen's `Data.p4
 | [Code style and CI](Dev-Style-and-CI) | clang-format, warnings, qmllint, the i18n key check, what CI runs |
 | [Packaging and releases](Dev-Packaging) | App identity, the Windows installer and portable zip, the Linux package, the update check |
 
-The [Code notes](Code-Notes) pages hold the explanations that used to be comments in the source, one page per folder.
+The [Code reference](Code-Notes) explains what every source file does, one page per folder.
 
 ## Ground rules
 
