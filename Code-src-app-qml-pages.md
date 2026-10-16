@@ -71,7 +71,7 @@ Through `GameSettingsController`. A header row holds:
 
 A `NavBar` holds the six sub-tabs, using the game's own tab names, with a search box, **Expand All** / **Collapse All**, and a "Changed only" filter.
 
-**Folding sections.** Every section on the settings tabs, and the Controls tab's "Input devices" card, is a collapsible `Section`:
+**Folding sections.** Every section on the settings tabs, every keybinding group, and the Controls tab's "Input devices" card, is a collapsible `Section`:
 - **Collapsed by default**, so a tab opens as a short list of section headers.
 - **Each header shows counts:** settings in the section, how many differ from the game's default, and in orange how many are unsaved. These come from `gs.sectionState(id, gs.revision)`.
 - **State is kept in the page.** The page holds which sections are open in a map keyed by section id. The section list is rebuilt when the tab or filters change, so the cards themselves can't keep the state.
@@ -84,7 +84,13 @@ A `NavBar` holds the six sub-tabs, using the game's own tab names, with a search
   - an editor chosen by kind: a checkbox, a slider (committed on release, so a drag isn't a stream of edits), a dropdown, or a number or text field (committed on Enter or focus loss);
   - the default value, and a reset button.
 - **Controls tab** adds an "Input devices" card above the settings: pick a device, then an indented option tree with Invert checkboxes and curve-exponent fields (blank means the inherited default, shown as the placeholder). Joysticks also get dead zone and saturation fields per axis.
-- **Keybinds tab** is a `ListView` (the list runs to about 900 rows, so it must virtualise), with device and category pickers. Each row has the action and its map, the binding (or "Unbound"), any conflict, the default when changed, and **Bind…**, **Clear** and reset.
+- **Keybinds tab** copies the game's keybinding menu:
+  - one collapsible `Section` per group in `gs.bindGroups` (the game's group labels, in its order), folded by default;
+  - each header shows the number of actions, how many are rebound and how many are unsaved, for the selected device;
+  - a device picker, but no category picker, since the groups play that role;
+  - the same expand, search and "Changed only" behaviour as the settings tabs.
+
+  Each `BindRow` shows the action, the binding (or "Unbound"), any conflict, the default when changed, and **Bind…**, **Clear** and reset. Rows are only created for open groups. The tab holds about 900 actions, and creating them all only when everything is expanded is what lets it use folding cards rather than a virtualised `ListView`.
 - **The bind dialog**:
   - **Keyboard:** captures keys in a focused box. Modifiers pressed first are collected into the combination (`lalt+k`); a modifier pressed and released alone is captured on its own. Auto-repeat is ignored, and `Escape` and `Tab` are capturable, because the dialog doesn't close on Escape.
   - **Mouse:** captures button clicks and wheel steps inside the box, with held keyboard modifiers.

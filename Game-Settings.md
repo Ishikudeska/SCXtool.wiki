@@ -29,7 +29,7 @@ Nothing is written to the game until you click **Save to Game**:
 
 ## Keybinds
 
-Pick a **device** and, optionally, a **category**, or search by action name, key or category. Each action shows its current binding, or **Unbound**.
+Pick a **device**. Bindings are grouped the way the game's own keybinding menu groups them ("Vehicles - Seats and Operator Modes", "Flight - Movement", "On Foot - All"…), and each group folds like the settings sections. Its header shows how many actions it has, how many are rebound, and how many changes aren't saved. Search by action name, key or group to open just the matches. Each action shows its current binding, or **Unbound**.
 
 - **Bind…** opens a capture box. Changing a binding there only stages the change; like everything else on the tab, it's written when you save.
   - **Keyboard:** press the key. Hold Shift, Ctrl or Alt first for a combination (left and right are told apart, as in the game). Pressing and releasing a modifier on its own binds that key.

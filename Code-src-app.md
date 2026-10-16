@@ -92,9 +92,9 @@ A parse error in a player's file stops with status `error` and the file's path, 
 2. Each **changed** file is backed up (`attributes.xml.bak_` / `actionmaps.xml.bak_` in the channel's backups folder), written atomically, and **read back and compared** byte for byte. On a mismatch the save stops with an error and the backup remains.
 3. **Restoring a backup** first backs up the current file the same way, so a restore can itself be undone.
 
-**Rows for QML.** The row lists (`sections`, `bindRows`, `optionRows`, `axisRows`) are rebuilt only when what's *listed* changes: the tab, search, filters, device or category, or after loading.
+**Rows for QML.** The row lists (`sections`, `bindGroups`, `optionRows`, `axisRows`) are rebuilt only when what's *listed* changes: the tab, search, filters or device, or after loading.
 
-An edit doesn't rebuild them. Instead it bumps **`revision`**, and each QML row reads its live values through `settingState(name, revision)`, `bindState(map, action, revision)`, `optionState(group, revision)` or `axisState(input, revision)`, and section headers read their counts (settings, changed from default, unsaved) through `sectionState(id, revision)`. The `revision` argument is unused in C++; passing it makes the QML binding re-evaluate when it changes.
+An edit doesn't rebuild them. Instead it bumps **`revision`**, and each QML row reads its live values through `settingState(name, revision)`, `bindState(map, action, revision)`, `optionState(group, revision)` or `axisState(input, revision)`. Headers read their counts through `sectionState(id, revision)` (settings, changed from default, unsaved) and `bindGroupState(id, revision)` (actions, rebound, unsaved, for the selected device). The `revision` argument is unused in C++; passing it makes the QML binding re-evaluate when it changes.
 
 This matters because replacing a list model makes QML destroy and recreate every row, which would throw the keybinds list back to the top after each bind. With "Changed only" ticked, an edit can add or remove rows, so the lists are rebuilt then.
 
@@ -103,10 +103,13 @@ The lists are filtered by the search box (matching labels, names, console variab
   - the value as stored, the toggle state, the scaled slider number and the choice index;
   - the default as display text;
   - `modified` (differs from the game's default) and `pending` (differs from the saved file).
-- **Bind rows** (`bindRows`) are for the selected device:
-  - Keyboard, Mouse and Gamepad, plus one joystick entry for each instance the profile knows, labelled with its product name.
-  - The effective binding is the rebind if there is one, otherwise the default (defaults apply to instance 1 only).
-  - `conflicts` names other actions in the **same action map** with the same input, tap count and activation mode. The usage table behind it is rebuilt once per edit (`refreshBindUsage`), not once per row. Maps are separate contexts in the game, so the same key in two maps isn't a conflict. Even within a map, some shared defaults are deliberate, such as M for the mining, salvage and refuelling modes, which the game resolves by ship.
+- **Bind groups** (`bindGroups`) copy the game's keybinding menu:
+  - **One group per action-map label, in the default profile's order.** Maps that share a label are merged into one group: `player`, `prone`, `tractor_beam` and `incapacitated` are all "On Foot - All", as in the game. A group's id is `bind:` + its label.
+  - **No top-level categories.** The maps' `UICategory` and the few action-level `UICategory` values aren't used. Several of those keys have no text in the game's localization at all, a sign the game's menu doesn't show them either.
+  - **Rows** within a group are for the selected device:
+    - The devices are Keyboard, Mouse and Gamepad, plus one joystick entry for each instance the profile knows, labelled with its product name.
+    - The effective binding is the rebind if there is one, otherwise the default (defaults apply to instance 1 only).
+    - `conflicts` names other actions in the **same action map** with the same input, tap count and activation mode. The usage table behind it is rebuilt once per edit (`refreshBindUsage`), not once per row. Maps are separate contexts in the game, so the same key in two maps isn't a conflict. Even within a map, some shared defaults are deliberate, such as M for the mining, salvage and refuelling modes, which the game resolves by ship.
 - **Option rows** (`optionRows`) are the selected device's option tree with effective and inherited values. **Axis rows** (`axisRows`) are the joystick's dead zone and saturation per axis, offered only for joysticks with a product name, since the dead-zone entry is keyed by it.
 
 **Bindings.**
