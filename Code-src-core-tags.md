@@ -2,7 +2,9 @@
 
 The Tag Builder: the configurable bracketed tags the generator puts on item names, plus the route and shortening applied to hauling mission titles.
 
-Source: [`src/core/tags`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/tags)
+Source: [`src/core/tags`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/tags)
+
+Notes: [the comments that used to be in these files](Notes-src-core-tags), each linked to the line it described.
 
 ## `TagBuilder.h` / `TagBuilder.cpp`
 

@@ -4,7 +4,9 @@ The executable, `SCXtool`: the C++ objects the QML interface binds to, and `main
 
 The QML itself is under [`qml`](Code-src-app-qml), [`qml/pages`](Code-src-app-qml-pages) and [`qml/components`](Code-src-app-qml-components). How the two sides connect is in [Architecture](Dev-Architecture#how-qml-reaches-c).
 
-Source: [`src/app`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/app)
+Source: [`src/app`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/app)
+
+Notes: [the comments that used to be in these files](Notes-src-app), each linked to the line it described.
 
 ## `main.cpp`
 

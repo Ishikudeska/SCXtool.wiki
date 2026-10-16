@@ -2,7 +2,7 @@
 
 SCXtool is a localization toolkit for Star Citizen. It changes the text the game shows you, so ship, item and mission information you would normally look up on a wiki shows up in the game itself.
 
-Downloads, build instructions and installation are in the [README](https://github.com/Ishikudeska/Smart-Citizen-plus-plus#readme).
+Downloads, build instructions and installation are in the [README](https://github.com/Ishikudeska/SCXtool#readme).
 
 ## Features
 
@@ -20,3 +20,4 @@ Downloads, build instructions and installation are in the [README](https://githu
 
 - [Developer Guide](Developer-Guide): building, architecture, testing, recipes, tools, style and releases.
 - [Code reference](Code-Notes): what every source file does, one page per folder.
+- [Source notes](Notes): the notes that used to be comments in the code, one page per folder.

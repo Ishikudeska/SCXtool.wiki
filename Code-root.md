@@ -2,7 +2,9 @@
 
 The files at the top of the repository.
 
-Source: [repository root](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19)
+Source: [repository root](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19)
+
+Notes: [the comments that used to be in these files](Notes-root), each linked to the line it described.
 
 ## `CMakeLists.txt`
 
@@ -21,7 +23,7 @@ Configure, build and test presets: `mingw-debug`, `mingw-release` and `mingw-rel
 
 ## `.clang-format`
 
-The C++ formatting rules: LLVM-based, 4-space indent, 110 columns, braces on their own line after classes, structs and functions, `FixNamespaceComments` (which writes the `} // namespace x` closers), and include groups (project headers, then Qt, then other libraries, then the standard library). Check with clang-format **22.1.8**, the version CI uses. See [Code style and CI](Dev-Style-and-CI).
+The C++ formatting rules: LLVM-based, 4-space indent, 110 columns, braces on their own line after classes, structs and functions, no `} // namespace x` closers (`FixNamespaceComments: false`), and include groups (project headers, then Qt, then other libraries, then the standard library). Within the library group `<windows.h>` always sorts first, because headers such as `<dbghelp.h>` need it included before them. Check with clang-format **22.1.8**, the version CI uses. See [Code style and CI](Dev-Style-and-CI).
 
 ## `.git-blame-ignore-revs`
 

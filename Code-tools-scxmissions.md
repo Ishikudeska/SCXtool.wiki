@@ -2,7 +2,9 @@
 
 `scxmissions`: the mission catalog (`core/missions`) outside the app, for checking it against real game data, for example after a game patch. Links `sccore`; not shipped.
 
-Source: [`tools/scxmissions`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/tools/scxmissions)
+Source: [`tools/scxmissions`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/tools/scxmissions)
+
+Notes: [the comments that used to be in these files](Notes-tools-scxmissions), each linked to the line it described.
 
 ## `main.cpp`
 

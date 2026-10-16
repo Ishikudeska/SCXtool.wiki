@@ -4,7 +4,9 @@ One file per page of the app. Each page binds to its C++ controller (see [`src/a
 
 Pages that load a lot have an `active` property bound to whether they're showing, and load on their first activation. That keeps startup fast.
 
-Source: [`src/app/qml/pages`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/app/qml/pages)
+Source: [`src/app/qml/pages`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/app/qml/pages)
+
+Notes: [the comments that used to be in these files](Notes-src-app-qml-pages), each linked to the line it described.
 
 ## `StringsPage.qml`: String Editor
 

@@ -2,7 +2,9 @@
 
 CryEngine stores many XML files in `Data.p4k` in a binary form ("CryXmlB"). This folder turns them back into text XML.
 
-Source: [`src/engine/cryxml`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/cryxml)
+Source: [`src/engine/cryxml`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/cryxml)
+
+Notes: [the comments that used to be in these files](Notes-src-engine-cryxml), each linked to the line it described.
 
 ## `CryXml.h` / `CryXml.cpp`
 

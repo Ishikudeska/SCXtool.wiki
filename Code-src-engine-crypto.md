@@ -2,7 +2,9 @@
 
 The two cryptographic primitives the P4K format needs, implemented from their standards so the engine has no crypto library dependency. Neither is meant for general-purpose security work: they cover exactly what `Data.p4k` uses.
 
-Source: [`src/engine/crypto`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/crypto)
+Source: [`src/engine/crypto`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/crypto)
+
+Notes: [the comments that used to be in these files](Notes-src-engine-crypto), each linked to the line it described.
 
 ## `Aes128.h` / `Aes128.cpp`
 

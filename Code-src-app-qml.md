@@ -4,7 +4,9 @@ The interface, written in QML with Qt Quick Controls (the "Basic" style, recolou
 
 Rules the QML follows: it never touches files (it calls the C++ controllers), every visible string is `qsTr("dotted.key")`, and colours and sizes come from `Theme`.
 
-Source: [`src/app/qml`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/app/qml)
+Source: [`src/app/qml`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/app/qml)
+
+Notes: [the comments that used to be in these files](Notes-src-app-qml), each linked to the line it described.
 
 ## `Main.qml`
 

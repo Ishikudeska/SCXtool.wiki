@@ -2,7 +2,9 @@
 
 `scxgen`: runs the enhancements generator (`core/enhancements`) outside the app, over a real DataForge cache. It exists for generator parity runs (P4), so the C++ output can be diffed against the original Python generator's. Links `sccore`; not shipped.
 
-Source: [`tools/scxgen`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/tools/scxgen)
+Source: [`tools/scxgen`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/tools/scxgen)
+
+Notes: [the comments that used to be in these files](Notes-tools-scxgen), each linked to the line it described.
 
 ## `main.cpp`
 

@@ -6,7 +6,9 @@ It's a port of Smart Citizen's `scripts/generate_enhancements_ini.py`, and its o
 
 Values in the output use the literal two characters `\n` (backslash, n) as line breaks, which is how the game's loc strings encode them.
 
-Source: [`src/core/enhancements`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/enhancements)
+Source: [`src/core/enhancements`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/enhancements)
+
+Notes: [the comments that used to be in these files](Notes-src-core-enhancements), each linked to the line it described.
 
 ## How a run works
 

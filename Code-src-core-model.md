@@ -2,7 +2,9 @@
 
 The data model behind the String Editor: what one row is, how rows are categorized, filtered, sorted and previewed, and which generated files exist. It has no widgets or QML. `app/StringTableModel` wraps it for the UI, which keeps the logic unit-testable.
 
-Source: [`src/core/model`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/model)
+Source: [`src/core/model`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/model)
+
+Notes: [the comments that used to be in these files](Notes-src-core-model), each linked to the line it described.
 
 ## `StringEntry.h` / `StringEntry.cpp`
 

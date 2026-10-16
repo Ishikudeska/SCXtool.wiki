@@ -2,7 +2,9 @@
 
 File access for the engine. Two problems drive this folder: Windows path-length limits, and making sure the app never leaves a half-written file behind. Each file has a Windows implementation (Win32 API) and a POSIX one, selected with `#ifdef _WIN32`.
 
-Source: [`src/engine/io`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/io)
+Source: [`src/engine/io`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/io)
+
+Notes: [the comments that used to be in these files](Notes-src-engine-io), each linked to the line it described.
 
 ## `FileSystem.h` / `FileSystem.cpp`
 

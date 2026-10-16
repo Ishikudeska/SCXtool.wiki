@@ -4,7 +4,9 @@ Text handling the rest of `core` builds on: reading and writing INI files, and r
 
 Why the Python helpers exist: much of `core` is a port of Smart Citizen's Python code, and its output must match the original byte for byte. Python and Qt disagree on details (what counts as whitespace, how floats print, how `round` breaks ties, how strings compare above U+D7FF). Ported code calls these helpers instead of the Qt equivalents, so the Python behaviour wins. If you're tempted to "simplify" a `py::strip` to `QString::trimmed`, don't: the parity tests will catch the difference.
 
-Source: [`src/core/text`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/text)
+Source: [`src/core/text`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/text)
+
+Notes: [the comments that used to be in these files](Notes-src-core-text), each linked to the line it described.
 
 ## `IniFile.h` / `IniFile.cpp`
 

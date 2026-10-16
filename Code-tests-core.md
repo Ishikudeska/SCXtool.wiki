@@ -2,7 +2,9 @@
 
 Unit tests for `src/core`, label `unit core`. Many are ports of Smart Citizen's own Python tests, so the same cases that guarded the original guard the port; each file's header names the Python tests it ports. Tests needing files write them to a `QTemporaryDir`, including small fake DataForge caches and Star Citizen folders.
 
-Source: [`tests/core`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests/core)
+Source: [`tests/core`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests/core)
+
+Notes: [the comments that used to be in these files](Notes-tests-core), each linked to the line it described.
 
 | File | Covers | Ports |
 |---|---|---|

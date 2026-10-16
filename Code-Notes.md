@@ -2,9 +2,9 @@
 
 What every source file in SCXtool does, one page per folder. Each page explains the folder's role, then each file: its purpose, its main types and functions, who uses it, and the details worth knowing before changing it.
 
-For the big picture, start with [Architecture](Dev-Architecture). For where to find things at a glance, see the [Source map](Dev-Source-Map).
+For the big picture, start with [Architecture](Dev-Architecture). For where to find things at a glance, see the [Source map](Dev-Source-Map). The code has no comments; the notes that used to be in it are in [Source notes](Notes), one page per folder, and each page below links its folder's notes.
 
-Source links point at commit [`723dc50`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19).
+Source links point at commit [`723dc50`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19).
 
 ## Engine: game file formats, no Qt
 

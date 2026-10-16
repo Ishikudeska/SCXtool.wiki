@@ -2,7 +2,9 @@
 
 Combines the layers of strings into one table: the stock text, the generated enhancements and the user's edits. Both the String Editor's table and the apply step are built from this.
 
-Source: [`src/core/merge`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/merge)
+Source: [`src/core/merge`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/merge)
+
+Notes: [the comments that used to be in these files](Notes-src-core-merge), each linked to the line it described.
 
 ## `SourceLoader.h` / `SourceLoader.cpp`
 

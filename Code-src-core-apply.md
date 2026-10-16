@@ -2,7 +2,9 @@
 
 Writing the result to the game: the "Apply" step. This is the code that touches the user's Star Citizen install, so it's built around never leaving the game in a broken state.
 
-Source: [`src/core/apply`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/apply)
+Source: [`src/core/apply`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/apply)
+
+Notes: [the comments that used to be in these files](Notes-src-core-apply), each linked to the line it described.
 
 ## `ApplyService.h` / `ApplyService.cpp`
 

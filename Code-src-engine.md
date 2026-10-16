@@ -4,7 +4,9 @@ The engine is the bottom layer: it reads Star Citizen's file formats (P4K archiv
 
 The files directly in `src/engine` are the small shared pieces every engine module uses. The subfolders each cover one format: [`p4k`](Code-src-engine-p4k), [`forge`](Code-src-engine-forge), [`cryxml`](Code-src-engine-cryxml), [`gamedata`](Code-src-engine-gamedata), [`xml`](Code-src-engine-xml), [`crypto`](Code-src-engine-crypto), [`io`](Code-src-engine-io), [`zip`](Code-src-engine-zip).
 
-Source: [`src/engine`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine)
+Source: [`src/engine`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine)
+
+Notes: [the comments that used to be in these files](Notes-src-engine), each linked to the line it described.
 
 ## `Error.h`
 

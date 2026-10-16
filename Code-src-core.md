@@ -23,7 +23,9 @@ The files directly in `src/core` hold the app's settings, the paths built from t
 | [`log`](Code-src-core-log) | Logging and crash reports |
 | [`util`](Code-src-core-util) | Progress reporting, OneDrive detection |
 
-Source: [`src/core`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core)
+Source: [`src/core`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core)
+
+Notes: [the comments that used to be in these files](Notes-src-core), each linked to the line it described.
 
 ## `Settings.h` / `Settings.cpp`
 

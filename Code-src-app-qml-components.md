@@ -2,7 +2,9 @@
 
 Controls shared by the pages and the window, so the app looks and behaves consistently. All take their colours from `Theme`.
 
-Source: [`src/app/qml/components`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/app/qml/components)
+Source: [`src/app/qml/components`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/app/qml/components)
+
+Notes: [the comments that used to be in these files](Notes-src-app-qml-components), each linked to the line it described.
 
 ## `AppButton.qml`
 

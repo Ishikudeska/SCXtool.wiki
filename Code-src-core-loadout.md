@@ -2,7 +2,9 @@
 
 The Loadout tab's logic: every player ship with its hardpoints and stock loadout, every ship item with its stats, swapping items, and adding up what a loadout does. Like the missions catalog, this is SCXtool's own feature rather than a port. The UI side is `app/LoadoutController`; `scxloadout` prints the same data for checking.
 
-Source: [`src/core/loadout`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/loadout)
+Source: [`src/core/loadout`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/loadout)
+
+Notes: [the comments that used to be in these files](Notes-src-core-loadout), each linked to the line it described.
 
 ## `Catalog.h` / `Catalog.cpp`
 
@@ -35,7 +37,7 @@ A ship's fitted items as a tree of **slots**: the ship's ports, each holding an 
 
 ## `Performance.h` / `Performance.cpp`
 
-What a loadout adds up to. Per-item figures come straight from the game's records. **Totals that depend on how CIG combines them are this app's own model of the game**, documented on each function: power effects, signatures, quantum travel time and time to kill. Treat them as estimates.
+What a loadout adds up to. Per-item figures come straight from the game's records. **Totals that depend on how CIG combines them are this app's own model of the game**, noted on each function in [the folder's notes](Notes-src-core-loadout#performanceh): power effects, signatures, quantum travel time and time to kill. Treat them as estimates.
 
 **Power.** `consumers(loadout, plan)` lists the columns of the power screen: the weapons pool, and each powered item (flight, shields, quantum, radar, life support, coolers, utility). Pips come from the user's `PowerPlan`; anything the user hasn't set gets the game's default split. That means coolers 1 pip each, shields and life support full, radar its minimum, the weapon pool and engines half (the quantum drive full in NAV mode), then weapons, engines, radar, coolers and utility fill the remaining power in that order. `powerModifier(resources, pips)` is the share of an item's output it delivers at that many pips.
 

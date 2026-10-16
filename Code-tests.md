@@ -2,7 +2,9 @@
 
 The test suite: Qt Test executables run by CTest. How to run them, the labels, and how to add one are in [Testing](Dev-Testing). This page covers the folder's own files; each subfolder has its own page: [`tests/engine`](Code-tests-engine), [`tests/core`](Code-tests-core), [`tests/app`](Code-tests-app), [`tests/parity`](Code-tests-parity).
 
-Source: [`tests`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests)
+Source: [`tests`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests)
+
+Notes: [the comments that used to be in these files](Notes-tests), each linked to the line it described.
 
 ## `CMakeLists.txt`
 

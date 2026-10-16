@@ -2,7 +2,9 @@
 
 Tests for `src/app`. The app layer is an executable rather than a library, so these tests compile the source files they need directly (see `CMakeLists.txt`).
 
-Source: [`tests/app`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests/app)
+Source: [`tests/app`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests/app)
+
+Notes: [the comments that used to be in these files](Notes-tests-app), each linked to the line it described.
 
 ## `CMakeLists.txt`
 

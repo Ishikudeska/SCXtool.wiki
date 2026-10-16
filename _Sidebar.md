@@ -30,3 +30,5 @@
 - [App](Code-src-app)
 - [Tests](Code-tests)
 - [Tools and build](Code-cmake)
+
+**[Source notes](Notes)**

@@ -4,7 +4,9 @@
 
 Not to be confused with the app itself, which is also called SCXtool; this developer tool is the lower-case `scxtool`.
 
-Source: [`tools/scxtool`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/tools/scxtool)
+Source: [`tools/scxtool`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/tools/scxtool)
+
+Notes: [the comments that used to be in these files](Notes-tools-scxtool), each linked to the line it described.
 
 ## `main.cpp`
 

@@ -76,4 +76,6 @@ Python 3. Some need extra packages, noted below.
 | `tools/parity/gen_tag_fixtures.py` | Re-records `tests/fixtures/tag_builder.json` | The Smart Citizen checkout |
 | `tools/parity/gen_blueprint_fixtures.py` | Re-records `tests/fixtures/blueprints.json` | The Smart Citizen checkout |
 
-The parity scripts need the original app's checkout: `run_python_generator.py`, `apply_python.py` and `gen_generator_fixtures.py` take it as `--reference <dir>`, and `gen_tag_fixtures.py` and `gen_blueprint_fixtures.py` as their first argument (usually `"Smart Citizen CPLusPLus"`). Each script's docstring has a full example. Scratch output goes in `tools/parity/out/` and a virtual environment in `tools/parity/.venv/`, both git-ignored.
+The parity scripts need the original app's checkout: `run_python_generator.py`, `apply_python.py` and `gen_generator_fixtures.py` take it as `--reference <dir>`, and `gen_tag_fixtures.py` and `gen_blueprint_fixtures.py` as their first argument (usually `"Smart Citizen CPLusPLus"`). Each script's full usage example is in [Notes: `tools/parity`](Notes-tools-parity). Scratch output goes in `tools/parity/out/` and a virtual environment in `tools/parity/.venv/`, both git-ignored.
+
+Notes on the scripts' code: [`tools/parity`](Notes-tools-parity), [`tools/i18n`](Notes-tools-i18n), [`tools/icon`](Notes-tools-icon).

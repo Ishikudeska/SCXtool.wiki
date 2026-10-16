@@ -2,7 +2,9 @@
 
 Step 1 of the app's pipeline: getting the data out of `Data.p4k`. It produces the two inputs everything else reads, the stock `base.ini` and the **DataForge cache** (an XML tree of the game's records), then fixes known CIG data bugs in that cache. See [Architecture](Dev-Architecture#from-datap4k-to-the-game) for where this fits.
 
-Source: [`src/core/pipeline`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/pipeline)
+Source: [`src/core/pipeline`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/pipeline)
+
+Notes: [the comments that used to be in these files](Notes-src-core-pipeline), each linked to the line it described.
 
 ## `Extraction.h` / `Extraction.cpp`
 

@@ -2,7 +2,9 @@
 
 Unit tests for `src/engine`, label `unit engine`. They need no game files: the inputs are built in memory by the two builder headers.
 
-Source: [`tests/engine`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests/engine)
+Source: [`tests/engine`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests/engine)
+
+Notes: [the comments that used to be in these files](Notes-tests-engine), each linked to the line it described.
 
 ## Builders
 

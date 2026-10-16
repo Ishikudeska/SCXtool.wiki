@@ -40,7 +40,13 @@ Qt Creator bundles the same clang-format, so formatting from there matches too. 
   cmake --build --preset linux-debug --target all_qmllint
   ```
 
-  Fix a warning rather than silencing it. If you have to silence one, `// qmllint disable <category>` on that line, with the reason on the line above.
+  Fix a warning rather than silencing it: there are no comments in the code, so there is no `qmllint disable` either.
+
+## Comments
+
+The code has no comments of any kind: no explanations, no `} // namespace x` closers, no `clang-format off` or `qmllint disable` directives, no docstrings or `_comment` fields. This applies to C++, QML, CMake, Python, scripts, workflows and data files alike.
+
+What would have been a comment goes in the folder's page under [Source notes](Notes), next to the code it describes. When you change code that a note describes, update or remove the note in the same change.
 
 ## Translation keys
 
@@ -57,5 +63,7 @@ Qt Creator bundles the same clang-format, so formatting from there matches too. 
 | `release` | Windows | `mingw-release` with `-Werror`; build |
 
 CI builds only on Windows with MinGW 13.1. When you work on Linux with a newer GCC, you'll see warnings CI doesn't, and occasionally the reverse. Fix both.
+
+Notes on individual workflow steps are in [Notes: `.github/workflows`](Notes-github-workflows).
 
 `.github/workflows/release.yml` builds the installer and the portable zip on pull requests and version tags. See [Packaging and releases](Dev-Packaging).

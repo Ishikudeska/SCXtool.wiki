@@ -2,7 +2,9 @@
 
 Reading `Data.p4k`, Star Citizen's main game archive (well over 100 GB, about 1.37 million entries), and browsing or extracting its contents.
 
-Source: [`src/engine/p4k`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/p4k)
+Source: [`src/engine/p4k`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/p4k)
+
+Notes: [the comments that used to be in these files](Notes-src-engine-p4k), each linked to the line it described.
 
 ## `Archive.h` / `Archive.cpp`
 

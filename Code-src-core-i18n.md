@@ -2,7 +2,9 @@
 
 The app's interface translations. A port of Smart Citizen's `i18n.py`, plugged into Qt's translation system so QML's ordinary `qsTr()` works with the JSON catalogs.
 
-Source: [`src/core/i18n`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/i18n)
+Source: [`src/core/i18n`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/i18n)
+
+Notes: [the comments that used to be in these files](Notes-src-core-i18n), each linked to the line it described.
 
 ## `Translator.h` / `Translator.cpp`
 

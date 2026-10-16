@@ -2,7 +2,9 @@
 
 Building and writing XML exactly as the .NET tools did. The DataForge cache, CryXML conversions and `game_data.json`'s inputs were all produced by .NET programs (unforge, sc.gamedata). To match their output byte for byte, the engine needs .NET's DOM semantics and .NET's serializer, which is what this folder provides. For *reading* and querying XML, the code uses pugixml directly.
 
-Source: [`src/engine/xml`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/xml)
+Source: [`src/engine/xml`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/xml)
+
+Notes: [the comments that used to be in these files](Notes-src-engine-xml), each linked to the line it described.
 
 ## `XmlTree.h` / `XmlTree.cpp`
 

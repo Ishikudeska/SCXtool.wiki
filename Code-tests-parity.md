@@ -4,7 +4,9 @@ Byte-for-byte comparisons against the original tools on a real Star Citizen inst
 
 All three need caches that the original tools produced from the **same game build**. After a game patch, those caches are stale until the original tools regenerate them, and the comparisons fail until then.
 
-Source: [`tests/parity`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests/parity)
+Source: [`tests/parity`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/tests/parity)
+
+Notes: [the comments that used to be in these files](Notes-tests-parity), each linked to the line it described.
 
 ## `tst_parity_engine.cpp`
 

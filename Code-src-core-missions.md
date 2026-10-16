@@ -2,7 +2,9 @@
 
 The mission catalog behind the Missions tab: every mission and contract in the game, with its text, contractor, payout, rewards and the places it can send you. This is SCXtool's own feature, not a port. It reads the DataForge cache and the selected language's `base.ini`; the UI side is `app/MissionsController`, and `scxmissions dump` prints the same catalog for checking.
 
-Source: [`src/core/missions`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/missions)
+Source: [`src/core/missions`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/missions)
+
+Notes: [the comments that used to be in these files](Notes-src-core-missions), each linked to the line it described.
 
 ## `Catalog.h` / `Catalog.cpp`
 

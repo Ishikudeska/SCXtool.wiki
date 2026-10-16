@@ -2,7 +2,9 @@
 
 DataForge is the game's database: one binary file (`Game2.dcb` inside `Data.p4k`) holding every ship, item, mission, commodity and blueprint record. This folder reads it and converts records to XML exactly as unforge does, producing the **DataForge cache** that the enhancements generator, the mission catalog and the loadout catalog all read.
 
-Source: [`src/engine/forge`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/forge)
+Source: [`src/engine/forge`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/forge)
+
+Notes: [the comments that used to be in these files](Notes-src-engine-forge), each linked to the line it described.
 
 ## `DataForge.h` / `DataForge.cpp`
 

@@ -4,7 +4,9 @@ The logic behind the Blueprint Tracker: which blueprints missions can award, whi
 
 The hard part throughout is **matching names**. The same item appears as a bullet in a mission's "POTENTIAL BLUEPRINTS" list, as its own `item_Name` string, in the game log, and in exports from other tools. Each may carry Tag Builder tags in any style, an `[Owned]` marker, translations, or another editor's naming scheme. Much of this folder is about folding all of those to one identity.
 
-Source: [`src/core/blueprints`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/blueprints)
+Source: [`src/core/blueprints`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/blueprints)
+
+Notes: [the comments that used to be in these files](Notes-src-core-blueprints), each linked to the line it described.
 
 ## `OwnedItems.h` / `OwnedItems.cpp`
 

@@ -12,7 +12,7 @@
 | `APP_VERSION` | e.g. `0.1.0` | The app's version; a release tag must be `v<APP_VERSION>` |
 | `APP_USER_MODEL_ID` | `SCXtool.App` | Windows taskbar grouping |
 | `APP_LEGACY_NAME` | `SCXtool` | The former name: its folders are migrated on first launch (`core/LegacyData`), and its stamps and settings backups are still recognized |
-| `APP_UPDATE_REPO` | `Ishikudeska/Smart-Citizen-plus-plus` | GitHub repository the update check reads. A cache variable: pass `-DAPP_UPDATE_REPO=` to turn the check off |
+| `APP_UPDATE_REPO` | `Ishikudeska/SCXtool` | GitHub repository the update check reads. A cache variable: pass `-DAPP_UPDATE_REPO=` to turn the check off |
 | `APP_PORTABLE` | `OFF` | Portable build: settings and data in `data\` beside the executable |
 
 Changing `APP_NAME` or `APP_ORG` moves every user's settings and data folders. If you ever rename again, set `APP_LEGACY_NAME` to the previous name so `core/LegacyData` carries existing users over.
@@ -79,3 +79,5 @@ cd packaging/aur && makepkg --printsrcinfo > .SRCINFO
 To test the package against local, uncommitted changes, commit them in a scratch clone and point the PKGBUILD's git source at it with `git+file://<path>`; `makepkg` then builds exactly what you have.
 
 `packaging/aur/install.sh` is the one-line installer the README points Arch users to: it installs `base-devel` and `git`, removes the old package if present, downloads the PKGBUILD from `main`, and runs `makepkg -si`. It isn't on the AUR yet, because AUR registration is closed.
+
+Notes on the packaging files: [`packaging`](Notes-packaging) (the installer script and `package.ps1`) and [`packaging/aur`](Notes-packaging-aur).

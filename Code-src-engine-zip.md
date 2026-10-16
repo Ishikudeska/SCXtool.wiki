@@ -2,7 +2,9 @@
 
 Writing ZIP files. (Reading them is done by `p4k::Archive`, which reads plain ZIP and ZIP64 as well as P4K.)
 
-Source: [`src/engine/zip`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/zip)
+Source: [`src/engine/zip`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/zip)
+
+Notes: [the comments that used to be in these files](Notes-src-engine-zip), each linked to the line it described.
 
 ## `ZipWriter.h` / `ZipWriter.cpp`
 

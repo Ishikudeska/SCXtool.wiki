@@ -2,7 +2,9 @@
 
 Settings backups: moving a whole setup to another PC, or restoring it after unzipping a fresh portable build.
 
-Source: [`src/core/profile`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/profile)
+Source: [`src/core/profile`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/profile)
+
+Notes: [the comments that used to be in these files](Notes-src-core-profile), each linked to the line it described.
 
 ## `SettingsProfile.h` / `SettingsProfile.cpp`
 

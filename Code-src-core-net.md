@@ -2,7 +2,9 @@
 
 The app's two network features: downloading community translations, and checking GitHub for a newer release. Both block while they wait, running their own event loop, so they're called from `TaskRunner` jobs rather than the GUI thread.
 
-Source: [`src/core/net`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/net)
+Source: [`src/core/net`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/core/net)
+
+Notes: [the comments that used to be in these files](Notes-src-core-net), each linked to the line it described.
 
 ## `Downloader.h` / `Downloader.cpp`
 

@@ -4,7 +4,9 @@ Builds `game_data.json`: weapons, ship armor, vehicles (hardpoints, armor and ph
 
 The P4K Explorer's "Export game data" and `scxtool gamedata` use it.
 
-Source: [`src/engine/gamedata`](https://github.com/Ishikudeska/Smart-Citizen-plus-plus/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/gamedata)
+Source: [`src/engine/gamedata`](https://github.com/Ishikudeska/SCXtool/tree/723dc50fae6494aff37c6c174f27b04829633f19/src/engine/gamedata)
+
+Notes: [the comments that used to be in these files](Notes-src-engine-gamedata), each linked to the line it described.
 
 ## `GameData.h` / `GameData.cpp`
 
