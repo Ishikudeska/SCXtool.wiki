@@ -11,6 +11,8 @@ The **Game Settings** tab edits Star Citizen's own options and keybinds outside 
 | **Keybindings** | Every bindable action, per device: keyboard, mouse, gamepad and each joystick |
 | **Comms, FOIP, VR & Head Tracking** | VR (experimental), head tracking, voice and microphone, FOIP and Faceware, Tobii |
 
+Each tab is a list of sections, folded by default. Click a section's header to open or close it. The header shows how many settings it holds, how many differ from the game's default, and how many changes aren't saved yet. **Expand All** and **Collapse All** do every section at once, and searching or ticking **Changed only** opens them all.
+
 **Every setting the game has is editable.** Options the app doesn't have a dedicated control for yet appear under **Other settings** at the end of the most fitting tab, with their raw value.
 
 ## How changes are saved

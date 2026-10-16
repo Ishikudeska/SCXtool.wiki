@@ -69,7 +69,13 @@ Through `GameSettingsController`. A header row holds:
 - **Backups**: a popup listing both files' backups, with Restore;
 - **Open Profile Folder** and **Reload**.
 
-A `NavBar` holds the six sub-tabs, using the game's own tab names, with a search box and a "Changed only" filter.
+A `NavBar` holds the six sub-tabs, using the game's own tab names, with a search box, **Expand All** / **Collapse All**, and a "Changed only" filter.
+
+**Folding sections.** Every section on the settings tabs, and the Controls tab's "Input devices" card, is a collapsible `Section`:
+- **Collapsed by default**, so a tab opens as a short list of section headers.
+- **Each header shows counts:** settings in the section, how many differ from the game's default, and in orange how many are unsaved. These come from `gs.sectionState(id, gs.revision)`.
+- **State is kept in the page.** The page holds which sections are open in a map keyed by section id. The section list is rebuilt when the tab or filters change, so the cards themselves can't keep the state.
+- **Search and "Changed only" open everything.** While either is active, every section shows open and the expand buttons are disabled, because a folded section would hide the very rows the filter found.
 
 - **Live values.** Each row delegate takes its static entry from the list (`base` or `modelData`), and its current values from the controller's `…State(…, gs.revision)` call (see [`GameSettingsController`](Code-src-app#gamesettingscontrollerh--gamesettingscontrollercpp)), so an edit updates rows in place without resetting the scroll position.
 - **Settings tabs** draw `gs.sections` as `Section` cards of `SettingRow`s. Each row shows:

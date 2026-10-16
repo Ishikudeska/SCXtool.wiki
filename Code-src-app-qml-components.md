@@ -18,6 +18,14 @@ A check box drawn in the theme's colours, with an optional `tip` tooltip.
 
 A titled card (`title`, optional `description`) grouping related settings or actions. The Config and Enhancements pages are built from these.
 
+It can also fold, which the Game Settings page uses:
+- With `collapsible: true`, the header becomes a button with a ▸ / ▾ arrow, and clicking it emits `toggled()`.
+- The card doesn't track its own state: the page binds `expanded` and decides what a click does. That lets the page keep each section's state across row rebuilds and force sections open while searching.
+- `open` is true when the body is showing (always, for a card that doesn't fold). Pages use it to give their `Repeater`s an empty model while folded, so the rows of closed sections aren't created at all.
+- `note` (dim) and `alert` (in the "needs applying" colour) are short texts on the right of the header, such as "10 settings · 4 changed from default" and "2 unsaved".
+
+Cards that don't set `collapsible` look and behave as before.
+
 ## `NavBar.qml`
 
 The page tabs across the top of the window. Takes the `pages` list (`[{id, title}]`) and the `current` id, and emits `selected(id)` when a tab is clicked.

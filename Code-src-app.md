@@ -94,7 +94,7 @@ A parse error in a player's file stops with status `error` and the file's path, 
 
 **Rows for QML.** The row lists (`sections`, `bindRows`, `optionRows`, `axisRows`) are rebuilt only when what's *listed* changes: the tab, search, filters, device or category, or after loading.
 
-An edit doesn't rebuild them. Instead it bumps **`revision`**, and each QML row reads its live values through `settingState(name, revision)`, `bindState(map, action, revision)`, `optionState(group, revision)` or `axisState(input, revision)`. The `revision` argument is unused in C++; passing it makes the QML binding re-evaluate when it changes.
+An edit doesn't rebuild them. Instead it bumps **`revision`**, and each QML row reads its live values through `settingState(name, revision)`, `bindState(map, action, revision)`, `optionState(group, revision)` or `axisState(input, revision)`, and section headers read their counts (settings, changed from default, unsaved) through `sectionState(id, revision)`. The `revision` argument is unused in C++; passing it makes the QML binding re-evaluate when it changes.
 
 This matters because replacing a list model makes QML destroy and recreate every row, which would throw the keybinds list back to the top after each bind. With "Changed only" ticked, an edit can add or remove rows, so the lists are rebuilt then.
 
