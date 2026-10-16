@@ -16,6 +16,7 @@ The files directly in `src/core` hold the app's settings, the paths built from t
 | [`blueprints`](Code-src-core-blueprints) | The Blueprint Tracker |
 | [`missions`](Code-src-core-missions) | The mission catalog |
 | [`loadout`](Code-src-core-loadout) | The ship loadout catalog |
+| [`gamesettings`](Code-src-core-gamesettings) | The game's own options and keybinds (`attributes.xml`, `actionmaps.xml`) |
 | [`text`](Code-src-core-text) | INI parsing and Python-compatible string, number and JSON helpers |
 | [`i18n`](Code-src-core-i18n) | UI translations |
 | [`net`](Code-src-core-net) | Downloads and the update check |

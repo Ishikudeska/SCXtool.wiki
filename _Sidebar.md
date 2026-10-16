@@ -6,6 +6,7 @@
 - [Enhancements](Enhancements)
 - [String Editor](String-Editor)
 - [Blueprint Tracker](Blueprint-Tracker)
+- [Game Settings](Game-Settings)
 - [P4K Explorer](P4K-Explorer)
 - [Languages](Languages)
 - [Simple and Advanced mode](Simple-and-Advanced-Mode)

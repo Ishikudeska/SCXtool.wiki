@@ -92,6 +92,8 @@ Asking the user something from C++ goes through `PromptService::ask()` with a ca
 | User data: per-channel `user.ini`, backups, `base.ini`, generated INIs; `logs\` | `Documents\SCXtool\` | `<exe>\data\` |
 | DataForge cache | `%LOCALAPPDATA%\SCXtool\<channel>\cache\dataforge\`; on Linux `~/.local/share/SCXtool/...` | `<exe>\data\cache\` |
 | The game's files | `<install root>\<channel>\Data.p4k`, `user.cfg`, `data\Localization\<language>\global.ini` | same |
+| The game's options and keybinds | `<install root>\<channel>\user\client\0\Profiles\default\attributes.xml`, `actionmaps.xml` (folder names in any case) | same |
+| Game settings definitions | `<DataForge cache>\config\` | same |
 
 `SCX_SETTINGS_FILE` replaces the settings file location, for development and screenshots. On first launch, `core/LegacyData` moves folders left under the app's former name (SCXtool) to the current one.
 

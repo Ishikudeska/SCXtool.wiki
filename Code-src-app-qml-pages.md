@@ -60,6 +60,31 @@ The largest page, through `LoadoutController`:
 - Simulations: quantum travel time over a chosen distance, and **versus**, the time to drop another ship's shields and destroy it with this loadout.
 - Saved loadouts per ship: save, load, delete, reset to stock.
 
+## `GameSettingsPage.qml`: Game Settings
+
+Through `GameSettingsController`. A header row holds:
+- **Save to Game**, with the number of pending changes; disabled while the game runs;
+- **Discard Changes**;
+- **Reset Tab to Defaults**, which becomes **Reset Device Keybinds** on the keybinds tab, behind a confirmation;
+- **Backups**: a popup listing both files' backups, with Restore;
+- **Open Profile Folder** and **Reload**.
+
+A `NavBar` holds the six sub-tabs, using the game's own tab names, with a search box and a "Changed only" filter.
+
+- **Live values.** Each row delegate takes its static entry from the list (`base` or `modelData`), and its current values from the controller's `…State(…, gs.revision)` call (see [`GameSettingsController`](Code-src-app#gamesettingscontrollerh--gamesettingscontrollercpp)), so an edit updates rows in place without resetting the scroll position.
+- **Settings tabs** draw `gs.sections` as `Section` cards of `SettingRow`s. Each row shows:
+  - a dot (orange: not saved yet; blue: differs from the game's default);
+  - the label, with a tooltip giving the game's description, the setting and console variable names, and the restart note;
+  - an editor chosen by kind: a checkbox, a slider (committed on release, so a drag isn't a stream of edits), a dropdown, or a number or text field (committed on Enter or focus loss);
+  - the default value, and a reset button.
+- **Controls tab** adds an "Input devices" card above the settings: pick a device, then an indented option tree with Invert checkboxes and curve-exponent fields (blank means the inherited default, shown as the placeholder). Joysticks also get dead zone and saturation fields per axis.
+- **Keybinds tab** is a `ListView` (the list runs to about 900 rows, so it must virtualise), with device and category pickers. Each row has the action and its map, the binding (or "Unbound"), any conflict, the default when changed, and **Bind…**, **Clear** and reset.
+- **The bind dialog**:
+  - **Keyboard:** captures keys in a focused box. Modifiers pressed first are collected into the combination (`lalt+k`); a modifier pressed and released alone is captured on its own. Auto-repeat is ignored, and `Escape` and `Tab` are capturable, because the dialog doesn't close on Escape.
+  - **Mouse:** captures button clicks and wheel steps inside the box, with held keyboard modifiers.
+  - **Gamepads and joysticks:** pick or type the input name instead. Qt can't read those devices, so there's nothing to capture.
+  - Activation mode and tap count are optional.
+
 ## `ExplorerPage.qml`: P4K Explorer
 
 Through `ExplorerController`: a `TreeView` over the archive (and the DataForge records once loaded), a search box with results, a preview pane (XML, text or hex, with pointer and reference depth settings for records), extract with optional CryXML conversion, and game-data export. The archive opens on the page's first visit. `--explorer <path>` reveals a path once it's open; a path inside `<dcb> (records)` loads the records first.

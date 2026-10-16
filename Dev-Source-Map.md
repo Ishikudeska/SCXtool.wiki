@@ -46,6 +46,7 @@ What lives where. Each module's header describes it in more detail; "ports X" me
 | `blueprints/` | `OwnedItems` (the `[Owned]` tag in mission texts), `BlueprintMeta` (filters: missions, type, class, size, grade), `LogScanner` (blueprints received, from the game's logs), `BlueprintExport` (JSON and CSV, compatible with scmdb.net). |
 | `missions/` | `Catalog`: every mission and contract with its text, contractor, payout and rewards. `Places`: resolves a mission's location tags to named places. |
 | `loadout/` | `Catalog`: every player ship's hardpoints and stock loadout, and every ship item's stats. `Loadout`: a ship's fitted items as an editable tree. `Performance`: what a loadout adds up to. |
+| `gamesettings/` | `GameProfile` (profile paths, is the game running), `Attributes` (`attributes.xml`), `SettingsCatalog` (describing every option), `Bindings` (actions, option trees, key names, key capture), `ActionMapsFile` (`actionmaps.xml`). |
 | `text/` | `IniFile` (ordered key/value map with Python dict semantics), `IniText` (decoding INI bytes), and `PyText`, `PyFormat`, `PyJson`: Python's string, number and JSON behaviour, which ported output depends on. |
 | `i18n/` | `Translator`: UI text from `ui.json`. |
 | `net/` | `Downloader` (conditional GET for remote INI sources), `AppUpdater` (the GitHub release check and installer download). |
@@ -60,7 +61,7 @@ What lives where. Each module's header describes it in more detail; "ports X" me
 | `main.cpp` | Startup: identity, legacy-data migration, logging, crash handler, the QML engine, command-line flags |
 | `AppController` | The `App` singleton: app state and every top-level action |
 | `StringTableModel` | The String Editor's table model (`App.strings`) |
-| `ConfigController`, `EnhancementsController`, `BlueprintController`, `MissionsController`, `LoadoutController`, `ExplorerController` (with `P4kTreeModel`), `DocsController`, `TutorialController`, `LogModel` | One per page |
+| `ConfigController`, `EnhancementsController`, `BlueprintController`, `MissionsController`, `LoadoutController`, `GameSettingsController`, `ExplorerController` (with `P4kTreeModel`), `DocsController`, `TutorialController`, `LogModel` | One per page |
 | `TaskRunner`, `PromptService`, `UpdateController`, `WindowLayout` | Shared services owned by `App` |
 | `qml/Main.qml` | The window: navigation, the page stack, Simple mode |
 | `qml/Theme.qml` | Colours and sizes (a singleton) |
@@ -77,6 +78,7 @@ What lives where. Each module's header describes it in more detail; "ports X" me
 | `languages/sources.json` | Where each language's community translation is downloaded from |
 | `docs/english/` | About, FAQ, Help and Legal in English |
 | `patches/` | Fixes for CIG data bugs, applied to the DataForge cache |
+| `gamesettings/settings.json` | How the Game Settings tab presents each game option: tab, section, label, control, choices |
 | `tutorial.json` | The guided tour's steps |
 | `icon/` | The app icon: `app.svg` (48 px and up), `app-small.svg` (16 to 32 px), `app.ico` built from them |
 

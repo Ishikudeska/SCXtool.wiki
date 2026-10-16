@@ -33,6 +33,22 @@ Caches built before these features existed lack the files, and the readers cope 
 
 Because freshness only looks at the archive, adding a subtree to the keep list doesn't refresh existing caches. They pick it up on the next game patch or a manual re-extract.
 
+## Game settings definitions
+
+The [Game Settings](Game-Settings) tab needs three small files from `Data.p4k`, listed by `gameConfigEntries()`:
+
+| Entry | Holds |
+|---|---|
+| `Data/Libs/Config/Profiles/default/attributes.xml` | Every option's name, console variable and default |
+| `Data/Libs/Config/defaultProfile.xml` | Every bindable action with its default bindings, activation modes, and the Controls menu's option trees |
+| `Data/Libs/Config/keybinding_localization.xml` | Input names per device and their localization keys |
+
+**`extractGameConfig(archive, cacheDir)`** copies them, converting CryXML to text when needed, into `<cacheDir>/config/` (`gameConfigDir()`), with its own `.p4k_stamp`. The folder sits beside `raw/`, not inside it, so the DataForge folder swap never removes it.
+
+**`gameConfigIsFresh(p4kPath, cacheDir)`** uses the same size-only rule as the other caches, and also requires all three files to be present.
+
+**`extractDataForge`** refreshes these files as one of its last steps. A failure there doesn't fail the DataForge extraction, because the files are optional for every other feature: it's reported in `DataForgeExtraction::configError` and logged as a warning. The Game Settings page doesn't depend on a full DataForge extraction. When the files are missing or stale, it extracts just these three itself, which takes a few seconds (mostly opening the archive).
+
 **`exportGameData(...)`** builds `game_data.json` from the archive with `engine::gamedata`, for the P4K Explorer's export button.
 
 ## `Patcher.h` / `Patcher.cpp`

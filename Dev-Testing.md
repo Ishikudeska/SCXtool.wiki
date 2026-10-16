@@ -62,6 +62,8 @@ Other test switches:
 | Variable | For |
 |---|---|
 | `SCX_NETWORK_TESTS=1` | `tst_core_appupdater` also queries the real GitHub repository |
+| `SCX_GAME_CONFIG_DIR` | A folder holding the game's `attributes.xml`, `defaultProfile.xml` and `keybinding_localization.xml` (for example the app's `<DataForge cache>/config`): `tst_core_gamesettings` checks the bundled definitions against them |
+| `SCX_GAME_PROFILE_DIR` | With the above, a real `…/Profiles/default` folder: the player's files must round-trip unchanged. Only read, never written |
 
 ## Adding a test
 

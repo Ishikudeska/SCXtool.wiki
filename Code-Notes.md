@@ -35,6 +35,7 @@ Source links point at commit [`723dc50`](https://github.com/Ishikudeska/SCXtool/
 | [`src/core/blueprints`](Code-src-core-blueprints) | The Blueprint Tracker's logic |
 | [`src/core/missions`](Code-src-core-missions) | The mission catalog and place resolution |
 | [`src/core/loadout`](Code-src-core-loadout) | The loadout catalog, loadouts and performance |
+| [`src/core/gamesettings`](Code-src-core-gamesettings) | Game options and keybinds: reading, describing and writing the game's profile files |
 | [`src/core/text`](Code-src-core-text) | INI files and Python-compatible text helpers |
 | [`src/core/i18n`](Code-src-core-i18n) | UI translations |
 | [`src/core/net`](Code-src-core-net) | Downloads and the update check |

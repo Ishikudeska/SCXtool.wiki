@@ -97,6 +97,18 @@ The cache only keeps the record subtrees listed in `dataForgeKeepSubpaths()` in 
 
 Caveat: a cache counts as fresh when it came from the same `Data.p4k`, so existing caches won't contain the new subtree until they're extracted again (the next game patch, or a manual re-extract). Code reading a new subtree has to handle it being absent.
 
+## Add or curate a game setting
+
+The Game Settings tab shows every option in the game's defaults even without curation (under "Other settings"). Curating one gives it its real place, label and control. Edit `resources/gamesettings/settings.json`; the format is described in [`core/gamesettings`](Code-src-core-gamesettings#resourcesgamesettingssettingsjson).
+
+1. **Find the name** in the game's defaults, `<DataForge cache>/config/attributes.xml`. Only names there are shown, so a renamed option needs its new name.
+2. **Find the label.** The menu's labels are in `base.ini`, mostly as `pause_Options…`, `pause_options_…` or `hmd_Options…` keys. Reference one as `@key`. If the game has no key for it, add an app string (see [Add a UI string](#add-a-ui-string)) and reference that.
+3. **Place it** in the right section, in the game's menu order.
+4. **Pick a type.** Use `toggle` for on/off values. Use `slider` only when you know the range the game accepts. Use `choice` only when you know what each number means. Otherwise use `number`; a wrong label on a dropdown is worse than a plain field.
+5. **Check it.** Run `tst_core_gamesettings` with `SCX_GAME_CONFIG_DIR` pointing at the cached definitions (see [Testing](Dev-Testing)): it fails if a curated name isn't in the game's defaults.
+
+When the game's own label describes the opposite of the stored value (for example "Decoupled On" stored as `…CoupledEnabled`), add `"invert": true`.
+
 ## Add a test
 
 See [Testing](Dev-Testing#adding-a-test).

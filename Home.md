@@ -10,6 +10,7 @@ Downloads, build instructions and installation are in the [README](https://githu
 - [Enhancements](Enhancements): name tags, stat blocks, mission details, hauling routes, mining and crafting.
 - [String Editor](String-Editor): edit any string in the game, with a live preview.
 - [Blueprint Tracker](Blueprint-Tracker): track the blueprints you own from your game logs.
+- [Game Settings](Game-Settings): every in-game option and keybind, edited outside the game.
 - [P4K Explorer](P4K-Explorer): browse and extract `Data.p4k` and DataForge records.
 - [Languages](Languages): community translations and the interface language.
 - [Simple and Advanced mode](Simple-and-Advanced-Mode)

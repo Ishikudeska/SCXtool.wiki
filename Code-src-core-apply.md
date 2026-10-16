@@ -36,7 +36,7 @@ The output is UTF-8 **with a BOM**, because the game's loader needs it (issue #2
 
 ## `Backups.h` / `Backups.cpp`
 
-`GameFileBackups` keeps copies of the game's `global.ini` in the channel's backups folder, named `global.ini.bak_YYYYMMDD_HHMMSS`.
+`GameFileBackups` keeps copies of one game file in the channel's backups folder, named `<prefix>YYYYMMDD_HHMMSS`. The prefix defaults to `global.ini.bak_`. The [Game Settings](Code-src-core-gamesettings) tab uses two more series, `attributes.xml.bak_` and `actionmaps.xml.bak_`, in the same folder. Each prefix rotates and lists independently, so five of each are kept.
 
 - `backup(gameFile)` copies the current file (nothing to do if it doesn't exist) and deletes the oldest copies beyond 5 (`kKeep`).
 - "Oldest" is by modification time, and each copy is given the original file's modification time. Qt's file copy keeps it on Windows but not on Linux, so the code sets it explicitly.
